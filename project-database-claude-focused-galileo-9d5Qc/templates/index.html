@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day Trading Simulator</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <!-- ===== HEADER ===== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="logo">&#9650; TRADESIM</span>
+      <span class="market-time" id="market-time">09:30</span>
+      <span class="market-badge" id="market-badge">LIVE</span>
+    </div>
+    <div class="topbar-center">
+      <div class="stat-block">
+        <span class="stat-label">ACCOUNT VALUE</span>
+        <span class="stat-value" id="hdr-total">$10,000.00</span>
+      </div>
+      <div class="stat-block">
+        <span class="stat-label">CASH</span>
+        <span class="stat-value" id="hdr-cash">$10,000.00</span>
+      </div>
+      <div class="stat-block">
+        <span class="stat-label">P&amp;L</span>
+        <span class="stat-value neutral" id="hdr-pnl">$0.00 (0.00%)</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <label class="speed-label">Speed:</label>
+      <select id="speed-select" onchange="setSpeed(this.value)">
+        <option value="2000">Normal</option>
+        <option value="750">Fast</option>
+        <option value="200">Turbo</option>
+      </select>
+      <button class="btn-reset" onclick="resetAccount()">Reset Account</button>
+    </div>
+  </header>
+
+  <!-- ===== MAIN LAYOUT ===== -->
+  <div class="layout">
+
+    <!-- LEFT: Watchlist -->
+    <aside class="panel panel-watch">
+      <div class="panel-title">WATCHLIST</div>
+      <table class="watchlist-table" id="watchlist">
+        <thead>
+          <tr>
+            <th>Symbol</th>
+            <th class="right">Price</th>
+            <th class="right">Chg%</th>
+          </tr>
+        </thead>
+        <tbody id="watchlist-body"></tbody>
+      </table>
+    </aside>
+
+    <!-- CENTER: Chart + Order Entry -->
+    <main class="panel panel-main">
+      <div class="chart-header">
+        <div>
+          <span class="selected-symbol" id="sel-symbol">— Select a stock —</span>
+          <span class="selected-name" id="sel-name"></span>
+          <span class="selected-sector badge" id="sel-sector"></span>
+        </div>
+        <div class="chart-price-info">
+          <span class="big-price" id="sel-price"></span>
+          <span class="big-chg" id="sel-chg"></span>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="priceChart"></canvas>
+      </div>
+
+      <!-- Order Entry -->
+      <div class="order-box">
+        <div class="order-info">
+          <span id="order-holding">Holding: <strong>—</strong></span>
+          <span id="order-max-buy">Max buy: <strong>—</strong></span>
+        </div>
+        <div class="order-row">
+          <div class="qty-group">
+            <label>Qty</label>
+            <input type="number" id="qty-input" value="1" min="1" max="99999">
+          </div>
+          <button class="btn-buy" onclick="submitOrder('buy')">&#9650; BUY</button>
+          <button class="btn-sell" onclick="submitOrder('sell')">&#9660; SELL</button>
+        </div>
+        <div class="order-msg" id="order-msg"></div>
+      </div>
+    </main>
+
+    <!-- RIGHT: Positions + News + Trades -->
+    <aside class="panel panel-right">
+      <!-- Positions -->
+      <div class="panel-title">POSITIONS</div>
+      <table class="pos-table" id="pos-table">
+        <thead>
+          <tr>
+            <th>Symbol</th>
+            <th class="right">Qty</th>
+            <th class="right">Price</th>
+            <th class="right">P&amp;L</th>
+          </tr>
+        </thead>
+        <tbody id="pos-body">
+          <tr><td colspan="4" class="empty-row">No open positions</td></tr>
+        </tbody>
+      </table>
+
+      <!-- News Feed -->
+      <div class="panel-title mt">NEWS</div>
+      <div class="news-feed" id="news-feed">
+        <div class="news-empty">No news yet</div>
+      </div>
+
+      <!-- Trade History -->
+      <div class="panel-title mt">TRADE LOG</div>
+      <div class="trade-log" id="trade-log">
+        <div class="trade-empty">No trades yet</div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
